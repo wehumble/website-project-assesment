@@ -1,0 +1,352 @@
+/* ==============================
+   RESET & BASE STYLES
+============================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #fafafa;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.3s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+main,
+section,
+article,
+header,
+footer,
+nav {
+  padding: 1.5rem;
+  margin: auto;
+}
+
+/* ==============================
+   NAVIGATION AREA
+============================== */
+#top {
+  background: linear-gradient(135deg, #6c5ce7, #5b42f3, #7e57c2);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#top nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+#top nav h1 img {
+  height: 50px;
+}
+
+#top nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+#top nav ul li a {
+  color: #f3f3f3;
+  font-weight: 500;
+}
+
+#top nav ul li a:hover {
+  color: #ffd369;
+  transform: scale(1.05);
+}
+
+#hire-button {
+  background: #ffd369;
+  color: #333;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+#hire-button:hover {
+  background: #fff;
+  transform: scale(1.1);
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+#hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 4rem 2rem;
+  color: #fff;
+  background: linear-gradient(135deg, #000000 20%, #1a1a1a 80%);
+  border-bottom: 2px solid #6c5ce7;
+}
+
+#hero header {
+  flex: 1 1 45%;
+}
+
+#hero h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(to right, #00bcd4, #ff4081);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#hero p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: #ddd;
+  max-width: 500px;
+}
+
+#hero .button {
+  display: inline-block;
+  background: #6c5ce7;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+#hero .button:hover {
+  background: #5a4cc4;
+  transform: scale(1.05);
+}
+
+#hero figure img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Responsive Hero */
+@media (max-width: 768px) {
+  #hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  #hero img {
+    max-width: 80%;
+  }
+}
+
+/* ==============================
+   SERVICES SECTION
+============================== */
+#services {
+  background: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#services .section-header {
+  background: linear-gradient(135deg, #6c5ce7, #5b42f3);
+  color: #fff;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+
+/* Service Card Core Style */
+.service-card {
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card figure img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.service-card figcaption {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Service Card Hover Glow */
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(45deg, #6c5ce7, #ffb84d, #6c5ce7);
+  background-size: 400% 400%;
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 0;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+  animation: glowFlow 3s linear infinite;
+}
+
+.service-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.service-card * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes glowFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PORTFOLIO SECTION */
+#portfolio {
+  background: linear-gradient(135deg, #5b42f3, #7e57c2);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+}
+
+#portfolio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('img/abstract-shapes.svg') center/cover no-repeat;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+#portfolio * {
+  position: relative;
+  z-index: 1;
+}
+
+#portfolio-filters ul {
+  margin-bottom: 1rem;
+  display:flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  list-style: none;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.project {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+}
+
+.project img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.project figcaption {
+  padding: 0.75rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ==============================
+   INSPIRATION & CONTACT
+============================== */
+#inspiration {
+  background: linear-gradient(135deg, #6c5ce7, #5b42f3);
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+  border-radius: 12px;
+  margin-top: 4rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+#contact {
+  background: linear-gradient(135deg, #7e57c2, #6c5ce7);
+  color: white;
+  padding: 80px 20px;
+  border-radius: 12px;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+#contact a {
+  color: #ffd369;
+}
+
+#contact button {
+  background: #ffd369;
+  color: #333;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+#contact button:hover {
+  background: #ffca3a;
+  transform: scale(1.05);
+}

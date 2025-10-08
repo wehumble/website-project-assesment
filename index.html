@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otieno Stewart | Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+
+<body>
+  <!-- ==============================
+       HEADER
+  ============================== -->
+  <header id="top">
+    <nav>
+      <h1><img src="img/abre.jpg" alt="Otieno Stewart Logo"></h1>
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <a href="#" id="hire-button">Hire Me</a>
+      </ul>
+    </nav>
+
+    <section id="hero">
+      <header>
+        <h1>Hello, I'm Otieno Stewart</h1>
+        <p>Hello, I'm Otieno Stewart, a web designer and developer.<br>
+          "Where imagination meets structure, I design experiences that breathe life into the web".
+        </p>
+        <a href="#" class="button">Download CV</a>
+      </header>
+
+      <figure>
+        <img src="img/abre.jpg" alt="Otieno Stewart portrait">
+      </figure>
+    </section>
+  </header>
+
+  <!-- ==============================
+       MAIN CONTENT
+  ============================== -->
+  <main>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <header class="section-header">
+        <h2>Services</h2>
+        <h3>What I Do</h3>
+        <p>I combine creativity and logic to deliver solutions that are visually engaging and technically sound.</p>
+      </header>
+
+      <section class="services-grid reveal">
+        <article class="service-card">
+          <figure>
+            <img src="img/webb.png" alt="Web Design Icon">
+            <figcaption>Web Design</figcaption>
+          </figure>
+          <p>I create responsive and visually appealing websites that deliver meaningful user experiences.</p>
+        </article>
+
+        <article class="service-card">
+          <figure>
+            <img src="img/webds.png" alt="Web Development Icon">
+            <figcaption>Web Development</figcaption>
+          </figure>
+          <p>I build fast, scalable, and accessible web applications using modern technologies.</p>
+        </article>
+
+        <article class="service-card">
+          <figure>
+            <img src="img/coni.png" alt="Graphic Design Icon">
+            <figcaption>Graphic Design</figcaption>
+          </figure>
+          <p>I craft visual identities that capture brand essence through creative design elements.</p>
+        </article>
+      </section>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <header class="portfolio-header">
+        <h2>Portfolio</h2>
+        <h3>My Works</h3>
+        <p>Explore my recent design and development projects that blend functionality and creativity.</p>
+      </header>
+
+      <nav aria-label="Portfolio categories" id="portfolio-filters">
+        <ul>
+          <li><button class="filter-btn active" data-filter="all">All</button></li>
+          <li><button class="filter-btn" data-filter="uiux">UI/UX</button></li>
+          <li><button class="filter-btn" data-filter="web">Web Dev</button></li>
+          <li><button class="filter-btn" data-filter="mobile">Mobile App</button></li>
+          <li><button class="filter-btn" data-filter="logo">Logo Design</button></li>
+        </ul>
+      </nav>
+
+      <section class="projects">
+        <article class="project web">
+          <figure>
+            <img src="img/portfolio/nordwood-themes-F3Dde_9thd8-unsplash (1).jpg" alt="Photography Website">
+            <figcaption>Photography Website</figcaption>
+          </figure>
+        </article>
+
+        <article class="project uiux">
+          <figure>
+            <img src="img/portfolio/bookD.jpg" alt="Book Layout Design">
+            <figcaption>Book Layout Design</figcaption>
+          </figure>
+        </article>
+
+        <article class="project web">
+          <figure>
+            <img src="img/portfolio/Blcksh.jpg" alt="eCommerce Website">
+            <figcaption>eCommerce Website</figcaption>
+          </figure>
+        </article>
+
+        <article class="project logo">
+          <figure>
+            <img src="img/portfolio/earB.jpg" alt="Logo Design">
+            <figcaption>Logo Design</figcaption>
+          </figure>
+        </article>
+
+        <article class="project mobile">
+          <figure>
+            <img src="img/phone.jpg" alt="Mobile App Interface">
+            <figcaption>Mobile App Interface</figcaption>
+          </figure>
+        </article>
+
+        <article class="project uiux">
+          <figure>
+            <img src="img/portfolio/Lap.jpg" alt="UX Design Concept">
+            <figcaption>UX Design Concept</figcaption>
+          </figure>
+        </article>
+      </section>
+    </section>
+
+    <!-- INSPIRATION SECTION -->
+    <section id="inspiration">
+      <header>
+        <h2>My Inspiration</h2>
+      </header>
+      <p>“Whispers of twilight drift through silent fields, where forgotten words bloom like stars.”</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <p>Have a project or just want to say hi? Let’s connect!</p>
+
+      <address>
+        <p><strong>Location:</strong> Nairobi, Kenya</p>
+        <p><strong>Email:</strong> <a href="mailto:otienostewart@gmail.com">otienostewart@gmail.com</a></p>
+        <p><strong>Phone:</strong> +254 700 000 000</p>
+      </address>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Contact Form</legend>
+
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" required>
+
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="message">Message:</label>
+          <textarea id="message" name="message" required></textarea>
+
+          <button type="submit">Send</button>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; <time datetime="2025">2025</time> Otieno Stewart. All rights reserved.</p>
+    <ul>
+      <li><a href="#">Facebook</a></li>
+      <li><a href="#">Twitter</a></li>
+      <li><a href="#">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <!-- Portfolio Filter + Reveal Animation -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const projects = document.querySelectorAll(".project");
+
+      filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          filterButtons.forEach(btn => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          const filter = button.getAttribute("data-filter");
+          projects.forEach(project => {
+            if (filter === "all" || project.classList.contains(filter)) {
+              project.style.display = "block";
+              project.style.opacity = "1";
+            } else {
+              project.style.opacity = "0";
+              setTimeout(() => project.style.display = "none", 300);
+            }
+          });
+        });
+      });
+
+      // Reveal animation for sections
+      const revealSections = document.querySelectorAll(".reveal");
+      function revealOnScroll() {
+        revealSections.forEach(section => {
+          const rect = section.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 100) {
+            section.classList.add("active");
+          }
+        });
+      }
+      window.addEventListener("scroll", revealOnScroll);
+      revealOnScroll();
+    });
+  </script>
+
+</body>
+</html>
