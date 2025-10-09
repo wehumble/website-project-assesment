@@ -54,6 +54,7 @@ nav {
 
 #top nav h1 img {
   height: 50px;
+  border-radius: 50%;
 }
 
 #top nav ul {
@@ -99,10 +100,25 @@ nav {
   color: #eaf6f6;
   background: linear-gradient(135deg, #0a0f0f 20%, #1a2324 80%);
   border-bottom: 2px solid #00bfa6;
+  perspective: 1000px;
+  --glowX: 50%;
+  --glowY: 50%;
+  position: relative;
+}
+
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--glowX) var(--glowY), rgba(0,191,166,0.2) 0%, transparent 60%);
+  pointer-events: none;
+  transition: background 0.2s ease;
 }
 
 #hero header {
   flex: 1 1 45%;
+  z-index: 1;
+  position: relative;
 }
 
 #hero h1 {
@@ -134,27 +150,32 @@ nav {
   transform: scale(1.05);
 }
 
+#hero figure {
+  flex: 1 1 45%;
+  z-index: 1;
+  position: relative;
+}
+
 #hero figure img {
   width: 100%;
   max-width: 450px;
   border-radius: 10px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
 }
 
-/* Responsive Hero */
 @media (max-width: 768px) {
   #hero {
     flex-direction: column-reverse;
     text-align: center;
   }
-
-  #hero img {
+  #hero figure img {
     max-width: 80%;
   }
 }
 
 /* ==============================
-   SERVICES SECTION (3-COLUMN RESTORED)
+   SERVICES SECTION
 ============================== */
 #services {
   background: #101414;
@@ -174,7 +195,6 @@ nav {
   font-size: 1.1rem;
 }
 
-/* Grid layout for service cards */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -209,25 +229,17 @@ nav {
   margin-bottom: 0.5rem;
 }
 
-.service-card h3 {
-  font-size: 1.3rem;
-  color: #00bfa6;
-  margin-bottom: 0.5rem;
-}
-
 .service-card p {
   color: #eaf6f6;
   font-size: 1rem;
   margin-top: 0.5rem;
 }
 
-/* Responsive grid */
 @media (max-width: 992px) {
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-
 @media (max-width: 600px) {
   .services-grid {
     grid-template-columns: 1fr;
@@ -261,7 +273,7 @@ nav {
 
 #portfolio-filters ul {
   margin-bottom: 1rem;
-  display:flex;
+  display: flex;
   align-items: center;
   gap: 1rem;
   justify-content: center;
@@ -280,7 +292,7 @@ nav {
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 .project:hover {
@@ -300,7 +312,7 @@ nav {
 }
 
 /* ==============================
-   TESTIMONIALS SECTION (NEW)
+   TESTIMONIALS
 ============================== */
 #testimonials {
   background: #101414;
@@ -310,7 +322,6 @@ nav {
   margin-top: 4rem;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  overflow: hidden;
 }
 
 #testimonials h2 {
@@ -319,71 +330,27 @@ nav {
   margin-bottom: 2rem;
 }
 
-.testimonials-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
 .testimonial-card {
   background: #1a1f1f;
   padding: 2rem 1.5rem;
   border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
   opacity: 0;
   transform: translateY(40px);
   animation: fadeSlideUp 1s ease-out forwards;
 }
 
-.testimonial-card:nth-child(1) {
-  animation-delay: 0.2s;
-}
-.testimonial-card:nth-child(2) {
-  animation-delay: 0.4s;
-}
-.testimonial-card:nth-child(3) {
-  animation-delay: 0.6s;
-}
+.testimonial-card:nth-child(1) { animation-delay: 0.2s; }
+.testimonial-card:nth-child(2) { animation-delay: 0.4s; }
+.testimonial-card:nth-child(3) { animation-delay: 0.6s; }
 
 @keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.testimonial-card p {
-  font-style: italic;
-  color: #cddcdc;
-  margin-bottom: 1rem;
-}
-
-.testimonial-card h4 {
-  color: #00bfa6;
-  font-weight: 600;
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ==============================
-   INSPIRATION SECTION
-============================== */
-#inspiration {
-  background: linear-gradient(135deg, #0f2027, #203a43);
-  color: #eaf6f6;
-  text-align: center;
-  padding: 80px 20px;
-  border-radius: 12px;
-  margin-top: 4rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-}
-
-/* ==============================
-   CONTACT SECTION (SUBTLE ANIMATION)
+   CONTACT SECTION
 ============================== */
 #contact {
   background: linear-gradient(135deg, #203a43, #2c5364);
@@ -392,14 +359,35 @@ nav {
   border-radius: 12px;
   margin-top: 4rem;
   text-align: center;
-  opacity: 0;
-  transform: translateY(50px);
+  opacity: 1;
+  transform: translateY(0);
   transition: all 1s ease-in-out;
 }
 
-#contact.active {
-  opacity: 1;
-  transform: translateY(0);
+#contact h2 {
+  font-size: 2rem;
+  color: #00bfa6;
+  margin-bottom: 1rem;
+}
+
+#contact p {
+  font-size: 1.1rem;
+  color: #cddcdc;
+  margin-bottom: 2rem;
+}
+
+#contact address p {
+  margin: 0.25rem 0;
+  color: #aee1e1;
+}
+
+#contact address a {
+  color: #00bfa6;
+  transition: 0.3s ease;
+}
+
+#contact address a:hover {
+  color: #36c2cf;
 }
 
 #contact form {

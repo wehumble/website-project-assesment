@@ -1,46 +1,50 @@
-<script>
 document.addEventListener("DOMContentLoaded", () => {
-  // NAV MENU TOGGLE (for mobile)
-  const navToggle = document.querySelector(".nav-toggle");
-  const navMenu = document.getElementById("nav-menu");
-
-  if (navToggle && navMenu) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = navMenu.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", isOpen);
-    });
-
-    const navLinks = navMenu.querySelectorAll("a");
-    navLinks.forEach(link => {
-      link.addEventListener("click", () => {
-        if (navMenu.classList.contains("open")) {
-          navMenu.classList.remove("open");
-          navToggle.setAttribute("aria-expanded", "false");
-        }
-      });
-    });
+  const revealContact = document.querySelector("#contact");
+  function revealOnScroll() {
+    const rect = revealContact.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      revealContact.classList.add("active");
+    }
   }
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
 
-  // PORTFOLIO FILTER
+  // TESTIMONIAL animation
+  const testimonials = document.querySelectorAll(".testimonial-card");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+        entry.target.style.transitionDelay = `${i * 0.2}s`;
+      }
+    });
+  }, { threshold: 0.2 });
+  testimonials.forEach(card => observer.observe(card));
+
+  // PORTFOLIO FILTER FUNCTIONALITY
   const filterButtons = document.querySelectorAll(".filter-btn");
-  const items = document.querySelectorAll(".portfolio-gallery .item");
+  const projects = document.querySelectorAll(".project");
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      const filter = btn.dataset.filter;
 
-      items.forEach((item) => {
-        if (filter === "all" || item.classList.contains(filter)) {
-          item.style.display = "block";
+      const filter = btn.getAttribute("data-filter");
+
+      projects.forEach((project) => {
+        if (filter === "all" || project.classList.contains(filter)) {
+          project.style.display = "block";
+          project.style.opacity = "1";
+          project.style.transform = "scale(1)";
         } else {
-          item.style.display = "none";
+          project.style.opacity = "0";
+          project.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            project.style.display = "none";
+          }, 300);
         }
       });
     });
   });
 });
-</script>
-</body>
-</html>
