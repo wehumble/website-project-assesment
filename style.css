@@ -300,6 +300,76 @@ nav {
 }
 
 /* ==============================
+   TESTIMONIALS SECTION (NEW)
+============================== */
+#testimonials {
+  background: #101414;
+  color: #eaf6f6;
+  text-align: center;
+  padding: 80px 20px;
+  margin-top: 4rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+#testimonials h2 {
+  color: #00bfa6;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.testimonials-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  background: #1a1f1f;
+  padding: 2rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeSlideUp 1s ease-out forwards;
+}
+
+.testimonial-card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.testimonial-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.testimonial-card:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.testimonial-card p {
+  font-style: italic;
+  color: #cddcdc;
+  margin-bottom: 1rem;
+}
+
+.testimonial-card h4 {
+  color: #00bfa6;
+  font-weight: 600;
+}
+
+/* ==============================
    INSPIRATION SECTION
 ============================== */
 #inspiration {

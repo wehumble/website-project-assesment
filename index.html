@@ -148,7 +148,32 @@
       <p>“Whispers of twilight drift through silent fields, where forgotten dreams awaken like stars — reminding every young soul that even in the quietest moments, the path to self-discovery begins to shine.”</p>
     </section>
 
-    <!-- CONTACT (Enhanced) -->
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <header>
+        <h2>Testimonials</h2>
+        <p>What clients and collaborators say</p>
+      </header>
+
+      <div class="testimonial-grid">
+        <article class="testimonial-card">
+          <p>“Otieno brought our vision to life with precision and creativity. The website not only looks great but performs flawlessly.”</p>
+          <h4>— Clara N., Startup Founder</h4>
+        </article>
+
+        <article class="testimonial-card">
+          <p>“His attention to detail and professional approach made collaboration effortless. Highly recommended.”</p>
+          <h4>— James K., Brand Manager</h4>
+        </article>
+
+        <article class="testimonial-card">
+          <p>“Working with Otieno was inspiring — he blends technical skill with artistic vision in every project.”</p>
+          <h4>— Amina L., UX Designer</h4>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
     <section id="contact" class="reveal-contact">
       <h2>Contact Me</h2>
       <p>Have a project or just want to say hi? Let’s connect!</p>
@@ -200,6 +225,45 @@
       }
       window.addEventListener("scroll", revealOnScroll);
       revealOnScroll();
+
+      // TESTIMONIAL animation
+      const testimonials = document.querySelectorAll(".testimonial-card");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            entry.target.style.transitionDelay = `${i * 0.2}s`;
+          }
+        });
+      }, { threshold: 0.2 });
+      testimonials.forEach(card => observer.observe(card));
+
+      // PORTFOLIO FILTER FUNCTIONALITY
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const projects = document.querySelectorAll(".project");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.getAttribute("data-filter");
+
+          projects.forEach((project) => {
+            if (filter === "all" || project.classList.contains(filter)) {
+              project.style.display = "block";
+              project.style.opacity = "1";
+              project.style.transform = "scale(1)";
+            } else {
+              project.style.opacity = "0";
+              project.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                project.style.display = "none";
+              }, 300);
+            }
+          });
+        });
+      });
     });
   </script>
 </body>
