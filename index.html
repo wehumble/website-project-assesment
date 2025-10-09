@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Otieno Stewart | Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css"/>
 </head>
 
 <body>
-  <!HEADER-->
+  <!-- HEADER -->
   <header id="top">
     <nav>
       <h1><img src="img/abre.jpg" alt="Otieno Stewart Logo"></h1>
@@ -39,18 +39,18 @@
     </section>
   </header>
 
-  <! MAIN CONTENT>
+  <!-- MAIN CONTENT -->
   <main>
 
     <!-- SERVICES -->
-    <section id="services">
+    <section id="services" class="reveal">
       <header class="section-header">
         <h2>Services</h2>
         <h3>What I Do</h3>
         <p>I combine creativity and logic to deliver solutions that are visually engaging and technically sound.</p>
       </header>
 
-      <section class="services-grid reveal">
+      <section class="services-grid">
         <article class="service-card">
           <figure>
             <img src="img/webb.png" alt="Web Design Icon">
@@ -64,7 +64,7 @@
             <img src="img/webds.png" alt="Web Development Icon">
             <figcaption>Web Development</figcaption>
           </figure>
-          <p>I develop performant, scalable, and inclusive web applications designed to elevate user interaction through the power of modern technologies.</p>.</p>
+          <p>I develop performant, scalable, and inclusive web applications designed to elevate user interaction through the power of modern technologies.</p>
         </article>
 
         <article class="service-card">
@@ -140,16 +140,16 @@
       </section>
     </section>
 
-    <!-- INSPIRATION SECTION -->
+    <!-- INSPIRATION -->
     <section id="inspiration">
       <header>
         <h2>My Inspiration</h2>
       </header>
-      <p>“Whispers of twilight drift through silent fields, where forgotten words bloom like stars.”</p>
+      <p>“Whispers of twilight drift through silent fields, where forgotten dreams awaken like stars — reminding every young soul that even in the quietest moments, the path to self-discovery begins to shine.”</p>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact">
+    <!-- CONTACT (Enhanced) -->
+    <section id="contact" class="reveal-contact">
       <h2>Contact Me</h2>
       <p>Have a project or just want to say hi? Let’s connect!</p>
 
@@ -188,44 +188,19 @@
     </ul>
   </footer>
 
-  <!-- Portfolio Filter + Reveal Animation -->
+  <!-- JS -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const filterButtons = document.querySelectorAll(".filter-btn");
-      const projects = document.querySelectorAll(".project");
-
-      filterButtons.forEach(button => {
-        button.addEventListener("click", () => {
-          filterButtons.forEach(btn => btn.classList.remove("active"));
-          button.classList.add("active");
-
-          const filter = button.getAttribute("data-filter");
-          projects.forEach(project => {
-            if (filter === "all" || project.classList.contains(filter)) {
-              project.style.display = "block";
-              project.style.opacity = "1";
-            } else {
-              project.style.opacity = "0";
-              setTimeout(() => project.style.display = "none", 300);
-            }
-          });
-        });
-      });
-
-      // Reveal animation for sections
-      const revealSections = document.querySelectorAll(".reveal");
+      const revealContact = document.querySelector("#contact");
       function revealOnScroll() {
-        revealSections.forEach(section => {
-          const rect = section.getBoundingClientRect();
-          if (rect.top < window.innerHeight - 100) {
-            section.classList.add("active");
-          }
-        });
+        const rect = revealContact.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          revealContact.classList.add("active");
+        }
       }
       window.addEventListener("scroll", revealOnScroll);
       revealOnScroll();
     });
   </script>
-
 </body>
 </html>
